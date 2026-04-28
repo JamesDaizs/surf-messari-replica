@@ -16,6 +16,7 @@ import { DailyUnlockSchedule } from "@/components/asset/daily-unlock-schedule";
 import { AboutAndLinks } from "@/components/asset/about-and-links";
 import { TopMarketsTable } from "@/components/asset/top-markets-table";
 import { RoiTable } from "@/components/asset/roi-table";
+import { RelatedCards } from "@/components/asset/related-cards";
 import { getProjectDetail } from "@/lib/surf";
 
 export const revalidate = 60;
@@ -80,6 +81,9 @@ export default async function AssetPage({
       </Suspense>
       <Suspense fallback={<Skeleton className="h-80 w-full" />}>
         <RoiTable symbol={decoded.toUpperCase()} />
+      </Suspense>
+      <Suspense fallback={<Skeleton className="h-40 w-full" />}>
+        <RelatedCards symbol={decoded.toUpperCase()} />
       </Suspense>
       <AssetTabs
         panels={{
