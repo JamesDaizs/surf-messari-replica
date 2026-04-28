@@ -48,6 +48,8 @@ import type {
   DefiMetricPoint,
   ExchangeMarket,
   ExchangePriceTick,
+  FundRow,
+  FundTopProject,
 } from "./surf-types";
 
 const BASE_URL =
@@ -96,6 +98,8 @@ const CLI_COMMAND_MAP: Record<string, string> = {
   "/exchange/markets": "exchange-markets",
   "/exchange/price": "exchange-price",
   "/search/news": "search-news",
+  "/fund/ranking": "fund-ranking",
+  "/fund/portfolio": "fund-portfolio",
 };
 
 /** snake_case + dash conversion for CLI flags. */
@@ -536,6 +540,44 @@ export async function getExchangePrice(
   return cached("/exchange/price", params, () =>
     call<ExchangePriceTick[]>("/exchange/price", params),
   );
+}
+
+export async function getFundRanking(
+  metric: "tier" | "portfolio_count" = "portfolio_count",
+  limit = 50,
+): Promise<SurfResult<FundRow[]>> {
+  const params = { metric, limit };
+  return cached("/fund/ranking", params, () =>
+    call<FundRow[]>("/fund/ranking", params),
+  );
+}
+
+/**
+ * Synthesises a recent-rounds feed by fetching fund-ranking (portfolio_count,
+ * limit=50) and flattening all top_projects across funds, deduplicating by
+ * project_id and sorting by invested_at desc.
+ *
+ * There is no dedicated /fund/recent-rounds endpoint; this is the canonical
+ * way to surface cross-fund deal activity from the Surf API.
+ */
+export async function getRecentFundingRounds(
+  limit = 50,
+): Promise<SurfResult<FundTopProject[]>> {
+  const res = await getFundRanking("portfolio_count", 50);
+  if (!res.ok) return res;
+
+  const seen = new Set<string>();
+  const rounds: FundTopProject[] = [];
+  for (const fund of res.data) {
+    for (const proj of fund.top_projects ?? []) {
+      if (!seen.has(proj.project_id)) {
+        seen.add(proj.project_id);
+        rounds.push(proj);
+      }
+    }
+  }
+  rounds.sort((a, b) => (b.invested_at ?? 0) - (a.invested_at ?? 0));
+  return { ok: true, data: rounds.slice(0, limit), meta: res.meta };
 }
 
 export async function getVolatility30d(

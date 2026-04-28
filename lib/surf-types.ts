@@ -455,6 +455,29 @@ export interface ExchangePriceTick {
   timestamp: number | null;
 }
 
+// ---------- fund ----------
+
+export interface FundTopProject {
+  project_id: string;
+  project_name: string;
+  project_slug?: string;
+  project_logo?: string;
+  invested_at?: number;
+  is_lead: boolean;
+  recent_raise?: number;
+  total_raise?: number;
+}
+
+export interface FundRow {
+  id: string;
+  name: string;
+  image?: string;
+  tier: number;
+  type?: string;
+  invested_projects_count: number;
+  top_projects: FundTopProject[];
+}
+
 // ---------- exchange-perp ----------
 
 export interface ExchangePerpFunding {

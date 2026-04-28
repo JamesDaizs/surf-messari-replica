@@ -39,6 +39,8 @@ import {
   getProjectDefiMetrics,
   getExchangeMarkets,
   getExchangePrice,
+  getFundRanking,
+  getRecentFundingRounds,
 } from "../lib/surf";
 
 const USDC_ETH = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48";
@@ -74,6 +76,8 @@ async function run() {
     defiMetricsUniswap: getProjectDefiMetrics("uniswap", "fees", 30),
     exchangeMarketsBtc: getExchangeMarkets("BTC", 20, "spot"),
     exchangePriceBtcUsdt: getExchangePrice("BTC/USDT", "binance"),
+    fundRankingPortfolio: getFundRanking("portfolio_count", 5),
+    recentFundingRounds: getRecentFundingRounds(10),
   } as const;
 
   const results = await Promise.all(
