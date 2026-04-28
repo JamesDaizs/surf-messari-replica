@@ -12,6 +12,7 @@ import { TokenomicsPanel } from "@/components/asset/tokenomics-panel";
 import { NewsPanel } from "@/components/asset/news-panel";
 import { PriceCard } from "@/components/asset/price-card";
 import { UnlocksProgressBar } from "@/components/asset/unlocks-progress-bar";
+import { AboutAndLinks } from "@/components/asset/about-and-links";
 import { getProjectDetail } from "@/lib/surf";
 
 export const revalidate = 60;
@@ -64,6 +65,9 @@ export default async function AssetPage({
       <PriceCard symbol={decoded.toUpperCase()} />
       <Suspense fallback={<Skeleton className="h-20 w-full" />}>
         <UnlocksProgressBar symbol={decoded.toUpperCase()} />
+      </Suspense>
+      <Suspense fallback={<Skeleton className="h-56 w-full" />}>
+        <AboutAndLinks symbol={decoded.toUpperCase()} />
       </Suspense>
       <AssetTabs
         panels={{
