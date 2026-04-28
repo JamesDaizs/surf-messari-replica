@@ -419,6 +419,14 @@ export type WalletTxItem = {
   method?: string;
 };
 
+// ---------- project-defi-metrics ----------
+
+/** Single data point returned by /project/defi/metrics. */
+export type DefiMetricPoint = {
+  timestamp: number;
+  value: number;
+};
+
 // ---------- exchange-perp ----------
 
 export interface ExchangePerpFunding {

@@ -45,6 +45,7 @@ import type {
   NetWorthPoint,
   WalletTxItem,
   ExchangePerpSnapshot,
+  DefiMetricPoint,
 } from "./surf-types";
 
 const BASE_URL =
@@ -89,6 +90,7 @@ const CLI_COMMAND_MAP: Record<string, string> = {
   "/wallet/net-worth": "wallet-net-worth",
   "/wallet/history": "wallet-history",
   "/exchange/perp": "exchange-perp",
+  "/project/defi/metrics": "project-defi-metrics",
 };
 
 /** snake_case + dash conversion for CLI flags. */
@@ -485,6 +487,18 @@ export async function getExchangePerp(
   const params = { pair: normalisedPair, exchange, fields: "funding,oi" };
   return cached("/exchange/perp", params, () =>
     call<ExchangePerpSnapshot>("/exchange/perp", params),
+  );
+}
+
+export async function getProjectDefiMetrics(
+  q: string,
+  metric: "tvl" | "fees" | "revenue" | "volume" | "users" = "fees",
+  days = 30,
+): Promise<SurfResult<DefiMetricPoint[]>> {
+  const from = Math.floor(Date.now() / 1000) - days * 86400;
+  const params = { q, metric, from };
+  return cached("/project/defi/metrics", params, () =>
+    call<DefiMetricPoint[]>("/project/defi/metrics", params),
   );
 }
 
