@@ -18,6 +18,7 @@ import { TopMarketsTable } from "@/components/asset/top-markets-table";
 import { RoiTable } from "@/components/asset/roi-table";
 import { RelatedCards } from "@/components/asset/related-cards";
 import { getProjectDetail } from "@/lib/surf";
+import { AddTokenButton } from "@/components/watchlists/add-token-button";
 
 export const revalidate = 60;
 
@@ -54,7 +55,12 @@ export default async function AssetPage({
 
   return (
     <div className="space-y-6">
-      <AssetHeader symbol={decoded.toUpperCase()} detail={detail} />
+      <div className="relative">
+        <AssetHeader symbol={decoded.toUpperCase()} detail={detail} />
+        <div className="absolute right-0 top-6 md:top-8">
+          <AddTokenButton symbol={decoded.toUpperCase()} />
+        </div>
+      </div>
       <Suspense
         fallback={
           <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 md:grid-cols-3">
