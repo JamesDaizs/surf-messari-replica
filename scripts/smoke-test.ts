@@ -36,6 +36,8 @@ import {
   getExchangePerp,
   getVolatility30d,
   getProjectDefiMetrics,
+  getExchangeMarkets,
+  getExchangePrice,
 } from "../lib/surf";
 
 const USDC_ETH = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48";
@@ -68,6 +70,8 @@ async function run() {
     exchangePerpBtc: getExchangePerp("BTC/USDT", "binance"),
     volatility30dBtc: getVolatility30d("BTC"),
     defiMetricsUniswap: getProjectDefiMetrics("uniswap", "fees", 30),
+    exchangeMarketsBtc: getExchangeMarkets("BTC", 20, "spot"),
+    exchangePriceBtcUsdt: getExchangePrice("BTC/USDT", "binance"),
   } as const;
 
   const results = await Promise.all(

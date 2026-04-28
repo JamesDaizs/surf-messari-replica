@@ -427,6 +427,34 @@ export type DefiMetricPoint = {
   value: number;
 };
 
+// ---------- exchange-markets ----------
+
+export interface ExchangeMarket {
+  pair: string;
+  base: string | null;
+  quote: string | null;
+  exchange: string;
+  active: boolean | null;
+  type: string | null;
+  maker_fee: number | null;
+  taker_fee: number | null;
+}
+
+// ---------- exchange-price ----------
+
+export interface ExchangePriceTick {
+  pair: string;
+  exchange: string;
+  last: number | null;
+  bid: number | null;
+  ask: number | null;
+  high_24h: number | null;
+  low_24h: number | null;
+  change_24h_pct: number | null;
+  volume_24h_base: number | null;
+  timestamp: number | null;
+}
+
 // ---------- exchange-perp ----------
 
 export interface ExchangePerpFunding {

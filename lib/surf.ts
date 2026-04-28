@@ -46,6 +46,8 @@ import type {
   WalletTxItem,
   ExchangePerpSnapshot,
   DefiMetricPoint,
+  ExchangeMarket,
+  ExchangePriceTick,
 } from "./surf-types";
 
 const BASE_URL =
@@ -91,6 +93,8 @@ const CLI_COMMAND_MAP: Record<string, string> = {
   "/wallet/history": "wallet-history",
   "/exchange/perp": "exchange-perp",
   "/project/defi/metrics": "project-defi-metrics",
+  "/exchange/markets": "exchange-markets",
+  "/exchange/price": "exchange-price",
 };
 
 /** snake_case + dash conversion for CLI flags. */
@@ -499,6 +503,27 @@ export async function getProjectDefiMetrics(
   const params = { q, metric, from };
   return cached("/project/defi/metrics", params, () =>
     call<DefiMetricPoint[]>("/project/defi/metrics", params),
+  );
+}
+
+export async function getExchangeMarkets(
+  base: string,
+  limit = 100,
+  type: "spot" | "swap" | "future" | "option" = "spot",
+): Promise<SurfResult<ExchangeMarket[]>> {
+  const params: Record<string, string | number | undefined> = { base, limit, type };
+  return cached("/exchange/markets", params, () =>
+    call<ExchangeMarket[]>("/exchange/markets", params),
+  );
+}
+
+export async function getExchangePrice(
+  pair: string,
+  exchange: string,
+): Promise<SurfResult<ExchangePriceTick[]>> {
+  const params = { pair, exchange };
+  return cached("/exchange/price", params, () =>
+    call<ExchangePriceTick[]>("/exchange/price", params),
   );
 }
 
