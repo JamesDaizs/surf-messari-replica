@@ -95,6 +95,7 @@ const CLI_COMMAND_MAP: Record<string, string> = {
   "/project/defi/metrics": "project-defi-metrics",
   "/exchange/markets": "exchange-markets",
   "/exchange/price": "exchange-price",
+  "/search/news": "search-news",
 };
 
 /** snake_case + dash conversion for CLI flags. */
@@ -386,6 +387,16 @@ export async function getNewsFeed(
   if (project) params.project = project;
   return cached("/news/feed", params, () =>
     call<NewsArticle[]>("/news/feed", params),
+  );
+}
+
+export async function searchNews(
+  q: string,
+  limit = 50,
+): Promise<SurfResult<NewsArticle[]>> {
+  const params = { q, limit };
+  return cached("/search/news", params, () =>
+    call<NewsArticle[]>("/search/news", params),
   );
 }
 
