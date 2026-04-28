@@ -14,6 +14,7 @@ import { PriceCard } from "@/components/asset/price-card";
 import { UnlocksProgressBar } from "@/components/asset/unlocks-progress-bar";
 import { AboutAndLinks } from "@/components/asset/about-and-links";
 import { TopMarketsTable } from "@/components/asset/top-markets-table";
+import { RoiTable } from "@/components/asset/roi-table";
 import { getProjectDetail } from "@/lib/surf";
 
 export const revalidate = 60;
@@ -72,6 +73,9 @@ export default async function AssetPage({
       </Suspense>
       <Suspense fallback={<Skeleton className="h-72 w-full" />}>
         <TopMarketsTable symbol={decoded.toUpperCase()} />
+      </Suspense>
+      <Suspense fallback={<Skeleton className="h-80 w-full" />}>
+        <RoiTable symbol={decoded.toUpperCase()} />
       </Suspense>
       <AssetTabs
         panels={{
